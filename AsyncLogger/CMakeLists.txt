@@ -2,11 +2,31 @@
 # project specific logic here.
 #
 
-# Add source to this project's executable.
-add_executable (AsyncLogger "AsyncLogger.cpp" "AsyncLogger.h")
+cmake_minimum_required(VERSION 3.16)
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET AsyncLogger PROPERTY CXX_STANDARD 20)
-endif()
+project(AsyncLogger
+    VERSION 1.0
+    DESCRIPTION "Thread-safe asynchronous C++ logger"
+    LANGUAGES CXX
+)
 
-# TODO: Add tests and install targets if needed.
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(AsyncLogger
+    src/AsyncLogger.cpp
+)
+
+target_include_directories(AsyncLogger
+    PUBLIC
+        ${PROJECT_SOURCE_DIR}/include
+)
+
+add_executable(AsyncLoggerExample
+    examples/main.cpp
+)
+
+target_link_libraries(AsyncLoggerExample
+    PRIVATE AsyncLogger
+)
